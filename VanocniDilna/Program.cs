@@ -7,20 +7,23 @@ class Program
         Console.OutputEncoding = System.Text.Encoding.UTF8;
         Console.WriteLine("Veselé Vánoce!");
 
-        List<string> presents = new List<string>();
+        List<Present> presents = new List<Present>();
 
         while (true)
         {
-            string input = Console.ReadLine() ?? "";
+            string presentName = Console.ReadLine() ?? "";
             
-            if (input == "") break;
+            if (presentName== "") break;
+
+            string presentCostInput = Console.ReadLine() ?? "";
+            double.TryParse(presentCostInput, out double presentCost);
             
-            presents.Add(input);
+            presents.Add(new Present(presentName, presentCost));
         }
 
-        foreach (string p in presents)
+        foreach (Present p in presents)
         {
-            Console.WriteLine(p);
+            Console.WriteLine($"{p.Name}: {p.Cost}$");
         }
 
         Console.WriteLine($"Present count: {presents.Count}");
